@@ -1,4 +1,7 @@
+"use client"
+
 import { servicesContent } from "@/constant/services"
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
 export function ServicesSection() {
   return (
@@ -7,7 +10,7 @@ export function ServicesSection() {
       className="scroll-mt-20 border-t border-secondary/10 bg-white"
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="mb-6 text-[11px] font-normal tracking-[0.28em] text-secondary/40 uppercase sm:text-xs">
             {servicesContent.eyebrow}
           </p>
@@ -17,12 +20,16 @@ export function ServicesSection() {
           <p className="mt-6 max-w-xl text-base leading-relaxed text-secondary/55 sm:text-lg">
             {servicesContent.description}
           </p>
-        </div>
+        </Reveal>
 
-        <ul className="mt-14 grid gap-x-10 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:mt-20">
+        <Stagger
+          as="ul"
+          className="mt-14 grid gap-x-10 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:mt-20"
+        >
           {servicesContent.items.map((item, index) => (
-            <li
+            <StaggerItem
               key={item.id}
+              as="li"
               className="border-t border-secondary/10 pt-6"
             >
               <div className="flex items-baseline justify-between gap-4">
@@ -36,9 +43,9 @@ export function ServicesSection() {
               <p className="mt-3 max-w-md text-sm leading-relaxed text-secondary/55 sm:text-base">
                 {item.text}
               </p>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   )
