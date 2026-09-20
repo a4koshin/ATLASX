@@ -1,17 +1,9 @@
-import type { Metadata } from "next"
+import React from 'react'
 
-import { PortfolioSection } from "@/components/portfolio-section"
-
-export const metadata: Metadata = {
-  title: "Portfolio | AtlasX",
-  description:
-    "Selected AtlasX work across web platforms, mobile apps, AI solutions, and cloud infrastructure.",
-}
-
-export default function PortfolioPage() {
+function PortfolioPage() {
   return (
-    <main className="flex-1 bg-white">
-      <PortfolioSection />
-    </main>
+    <div>PortfolioPage</div>
   )
 }
+
+export default PortfolioPage
