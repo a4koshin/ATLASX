@@ -1,17 +1,9 @@
-import type { Metadata } from "next"
+import React from 'react'
 
-import { AboutSection } from "@/components/about-section"
-
-export const metadata: Metadata = {
-  title: "About Us | AtlasX",
-  description:
-    "AtlasX is a product engineering studio turning ideas into lasting digital products.",
-}
-
-export default function AboutUsPage() {
+function AboutPage() {
   return (
-    <main className="flex-1 bg-white">
-      <AboutSection />
-    </main>
+    <div>AboutPage</div>
   )
 }
+
+export default AboutPage
