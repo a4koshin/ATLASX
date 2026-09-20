@@ -1,17 +1,9 @@
-import type { Metadata } from "next"
+import React from 'react'
 
-import { CtaSection } from "@/components/cta-section"
-
-export const metadata: Metadata = {
-  title: "Contact Us | AtlasX",
-  description:
-    "Start a project with AtlasX — from vision to engineered product.",
-}
-
-export default function ContactUsPage() {
+function ContactPage() {
   return (
-    <main className="flex-1 bg-white">
-      <CtaSection />
-    </main>
+    <div>ContactPage</div>
   )
 }
+
+export default ContactPage
