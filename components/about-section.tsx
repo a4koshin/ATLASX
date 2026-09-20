@@ -1,4 +1,7 @@
+"use client"
+
 import { aboutContent } from "@/constant/about"
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 
 export function AboutSection() {
   return (
@@ -7,7 +10,7 @@ export function AboutSection() {
       className="scroll-mt-20 border-t border-secondary/10 bg-white"
     >
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-10 lg:py-32">
-        <div className="flex flex-col items-start">
+        <Reveal className="flex flex-col items-start">
           <p className="mb-6 text-[11px] font-normal tracking-[0.28em] text-secondary/40 uppercase sm:text-xs">
             {aboutContent.eyebrow}
           </p>
@@ -17,11 +20,11 @@ export function AboutSection() {
           <p className="mt-6 max-w-md text-base leading-relaxed text-secondary/55 sm:text-lg">
             {aboutContent.description}
           </p>
-        </div>
+        </Reveal>
 
-        <ul className="flex flex-col justify-center gap-10 lg:gap-12">
+        <Stagger as="ul" className="flex flex-col justify-center gap-10 lg:gap-12">
           {aboutContent.points.map((point, index) => (
-            <li key={point.id} className="flex gap-5">
+            <StaggerItem key={point.id} as="li" className="flex gap-5">
               <span className="font-geometric w-8 shrink-0 pt-1 text-sm tracking-wide text-primary">
                 0{index + 1}
               </span>
@@ -33,9 +36,9 @@ export function AboutSection() {
                   {point.text}
                 </p>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   )
