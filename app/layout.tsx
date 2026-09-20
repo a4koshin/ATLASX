@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Gloria_Hallelujah, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { MotionProvider } from "@/components/motion/provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -41,9 +42,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${sketch.variable} ${geometric.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white text-foreground">
-        <Header />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <MotionProvider>
+          <Header />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
