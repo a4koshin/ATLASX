@@ -10,10 +10,6 @@ import { headerBrand, headerCta, headerNavItems } from "@/constant/header";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const splitIndex = headerNavItems.length / 2;
-const leftNavItems = headerNavItems.slice(0, splitIndex);
-const rightNavItems = headerNavItems.slice(splitIndex);
-
 function NavLink({
   href,
   label,
@@ -30,12 +26,34 @@ function NavLink({
     <Link
       href={href}
       className={cn(
-        "rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap text-foreground/70 transition-colors hover:text-foreground",
-        isActive && "bg-foreground/5 text-foreground",
+        "rounded-[4px] px-2.5 py-1 text-sm font-medium whitespace-nowrap text-[#121715] transition-colors hover:text-[#017BFF]",
+        isActive && "text-[#121715]",
         className
       )}
     >
       {label}
+    </Link>
+  );
+}
+
+function BrandMark({ className }: { className?: string }) {
+  return (
+    <Link
+      href={headerBrand.href}
+      aria-label={headerBrand.label}
+      className={cn(
+        "inline-flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80",
+        className
+      )}
+    >
+      <Image
+        src={headerBrand.logoSrc}
+        alt={headerBrand.logoAlt}
+        width={headerBrand.logoWidth}
+        height={headerBrand.logoHeight}
+        className="h-5 w-auto"
+        preload
+      />
     </Link>
   );
 }
@@ -66,84 +84,65 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      <div className="pointer-events-auto relative w-fit max-w-full">
-        <nav
-          aria-label="Primary"
-          className="glass-panel flex w-fit max-w-full items-center gap-5 rounded-full px-3 py-2 md:gap-6 md:px-4"
-        >
-          <div className="hidden items-center gap-5 md:flex">
-            {leftNavItems.map((item) => (
-              <NavLink key={item.id} href={item.href} label={item.label} />
-            ))}
-          </div>
+    <header className="sticky top-0 z-50 border-b border-[#f1f0ee] bg-white">
+      <nav
+        aria-label="Primary"
+        className="site-container relative flex h-16 items-center justify-between"
+      >
+        <BrandMark />
 
-          <Link
-            href={headerBrand.href}
-            aria-label={headerBrand.label}
-            className="shrink-0 rounded-full p-1 transition-opacity hover:opacity-80"
-          >
-            <Image
-              src={headerBrand.logoSrc}
-              alt={headerBrand.logoAlt}
-              width={40}
-              height={40}
-              className="size-10 rounded-full object-cover"
-              priority
-            />
-          </Link>
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center md:flex">
+          {headerNavItems.map((item) => (
+            <NavLink key={item.id} href={item.href} label={item.label} />
+          ))}
+        </div>
 
-          <div className="hidden items-center gap-5 md:flex">
-            {rightNavItems.map((item) => (
-              <NavLink key={item.id} href={item.href} label={item.label} />
-            ))}
-          </div>
-
+        <div className="hidden md:flex">
           <Button
             nativeButton={false}
             render={<Link href={headerCta.href} />}
-            className="hidden h-auto shrink-0 rounded-md bg-[#017BFF] px-4 py-[4px] text-sm text-white hover:bg-[#016AE0] md:inline-flex"
+            className="h-[34px] rounded-[4px] bg-[#017BFF] px-3.5 text-sm font-medium text-white hover:bg-[#016AE0]"
           >
             {headerCta.label}
           </Button>
+        </div>
 
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 md:hidden"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
-          </button>
-        </nav>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="inline-flex size-9 items-center justify-center rounded-[4px] text-[#121715] transition-colors hover:bg-black/5 md:hidden"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
+        </button>
+      </nav>
 
-        {open ? (
-          <div
-            id="mobile-nav"
-            className="glass-panel mt-2 overflow-hidden rounded-[1.75rem] p-3 md:hidden"
-          >
-            <div className="flex flex-col gap-1">
-              {headerNavItems.map((item) => (
-                <NavLink
-                  key={item.id}
-                  href={item.href}
-                  label={item.label}
-                  className="w-full px-4 py-2.5 text-left"
-                />
-              ))}
-              <Button
-                nativeButton={false}
-                render={<Link href={headerCta.href} />}
-                className="mt-2 h-auto w-full rounded-md bg-[#017BFF] px-4 py-[4px] text-white hover:bg-[#016AE0]"
-              >
-                {headerCta.label}
-              </Button>
-            </div>
+      {open ? (
+        <div
+          id="mobile-nav"
+          className="border-t border-[#f1f0ee] bg-white py-3 md:hidden"
+        >
+          <div className="site-container flex flex-col gap-0.5">
+            {headerNavItems.map((item) => (
+              <NavLink
+                key={item.id}
+                href={item.href}
+                label={item.label}
+                className="w-full px-2 py-2.5 text-left"
+              />
+            ))}
+            <Button
+              nativeButton={false}
+              render={<Link href={headerCta.href} />}
+              className="mt-2 h-10 w-full rounded-[4px] bg-[#017BFF] px-4 text-sm font-medium text-white hover:bg-[#016AE0]"
+            >
+              {headerCta.label}
+            </Button>
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </header>
   );
 }
