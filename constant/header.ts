@@ -7,8 +7,10 @@ export type HeaderNavItem = {
 export const headerBrand = {
   label: "AtlasX",
   href: "/",
-  logoSrc: "/atlas-icon.jpg",
+  logoSrc: "/logo.jpg",
   logoAlt: "AtlasX logo",
+  logoWidth: 1847,
+  logoHeight: 356,
 } as const;
 
 export const headerCta = {
