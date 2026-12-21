@@ -53,7 +53,7 @@ function WhatsAppIcon() {
 export function Footer() {
   return (
     <>
-      <div className="mx-auto mb-4 flex w-full max-w-6xl flex-col gap-6 bg-transparent px-6 py-10 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-14">
+      <div className="site-container mb-4 flex flex-col gap-6 bg-transparent py-10 sm:flex-row sm:items-center sm:justify-between md:py-14">
         <Link
           href={footerBrand.href}
           aria-label={footerBrand.label.alt}
@@ -91,7 +91,7 @@ export function Footer() {
         </div>
       </div>
       <footer className="relative overflow-hidden border-t border-black/5 bg-white">
-        <div className="relative mx-auto w-full max-w-6xl px-6 py-10 md:px-10 md:py-14">
+        <div className="site-container relative py-10 md:py-14">
           <div className="relative mt-12 md:mt-16">
             <div
               aria-hidden="true"
