@@ -96,7 +96,7 @@ function HeroPreview() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-transparent pb-16 pt-12 md:pb-20 md:pt-16 lg:min-h-[calc(100svh-4rem)] lg:pb-0 lg:pt-16">
+    <section className="relative overflow-hidden bg-transparent pb-16 pt-12 md:pb-20 md:pt-16 lg:mb-24 lg:min-h-[calc(100svh-4rem)] lg:pb-0 lg:pt-16">
       <div className="site-container relative z-20">
         <div className="max-w-xl animate-[hero-rise_0.8s_ease-out_both] lg:max-w-[34rem]">
           <Link
