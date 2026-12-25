@@ -32,17 +32,26 @@ export function Clients() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-black/[0.02] opacity-0 transition-opacity duration-150 group-hover/card:opacity-100"
                 />
-                {logo.src ? (
-                  <Image
-                    src={logo.src}
-                    alt={logo.name}
-                    width={logo.width}
-                    height={logo.height}
-                    className="relative h-6 w-auto max-w-[7.5rem] object-contain"
-                  />
+                {logo.icon ? (
+                  <span className="relative size-[3.35rem] overflow-hidden rounded-[12px] shadow-[0_0_0_1px_rgba(0,0,0,0.04)] sm:size-14">
+                    <Image
+                      src={logo.src}
+                      alt={logo.name}
+                      fill
+                      sizes="56px"
+                      className="object-cover grayscale transition-[filter] duration-150 group-hover/card:grayscale-0"
+                    />
+                  </span>
                 ) : (
-                  <span className="relative text-sm font-medium tracking-[-0.01em] text-black/25">
-                    {logo.name}
+                  <span className="relative h-[4.25rem] w-[70%]">
+                    <Image
+                      src={logo.src}
+                      alt={logo.name}
+                      fill
+                      sizes="(max-width: 640px) 36vw, 140px"
+                      className="object-contain mix-blend-multiply grayscale transition-[filter] duration-150 group-hover/card:grayscale-0"
+                      style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
+                    />
                   </span>
                 )}
               </li>
