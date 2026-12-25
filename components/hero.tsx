@@ -11,8 +11,8 @@ function HeroPreview() {
       aria-hidden="true"
       className="relative mx-auto w-full max-w-[38rem] animate-[hero-rise_0.9s_ease-out_0.2s_both] md:mx-0 lg:h-full lg:max-w-none"
     >
-      <div className="h-full overflow-hidden rounded-2xl border border-black/8 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.14)] lg:rounded-none lg:rounded-tl-2xl lg:border-r-0 lg:border-b-0 lg:[mask-image:linear-gradient(to_right,rgb(0_0_0/0.18),black_3.25rem,black)]">
-        <div className="flex items-center justify-between border-b border-black/6 px-4 py-3">
+      <div className="h-full overflow-hidden rounded-[1.15rem] border border-[#C5D2E3] bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.85),0_22px_60px_rgba(15,23,42,0.12)] lg:rounded-none lg:rounded-tl-[1.15rem] lg:border-r-0 lg:border-b-0">
+        <div className="flex items-center justify-between border-b border-[#D7E1EC] px-4 py-3">
           <div className="flex items-center gap-2">
             <Image
               src={heroBrand.icon.src}
@@ -37,7 +37,7 @@ function HeroPreview() {
         </div>
 
         <div className="grid min-h-[22rem] lg:min-h-full lg:grid-cols-[12rem_1fr]">
-          <aside className="hidden border-r border-black/6 bg-[#F7FAFF] px-3 py-4 lg:block">
+          <aside className="hidden border-r border-[#D7E1EC] bg-[#F7FAFF] px-3 py-4 lg:block">
             <ul className="space-y-1">
               {heroContent.preview.nav.map((item, index) => (
                 <li
