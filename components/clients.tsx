@@ -26,7 +26,7 @@ export function Clients() {
             {clientLogos.map((logo) => (
               <li
                 key={logo.id}
-                className="group/card relative isolate flex aspect-[163/104] items-center justify-center overflow-hidden rounded-md border border-black/[0.04] bg-[#FAF8F5] lg:aspect-[160/155]"
+                className="group/card relative isolate flex aspect-[163/104] items-center justify-center overflow-hidden rounded-md border border-black/[0.04] bg-white lg:aspect-[160/155]"
               >
                 <span
                   aria-hidden="true"
