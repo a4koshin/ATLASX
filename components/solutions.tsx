@@ -5,7 +5,7 @@ import { solutionItems, solutionsContent } from "@/constant/solutions";
 
 export function Solutions() {
   return (
-    <section className="border-t border-black/6 bg-[#F7FAFF] py-16 md:py-24">
+    <section className="border-t border-black/6 bg-white py-16 md:py-24">
       <div className="site-container">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
