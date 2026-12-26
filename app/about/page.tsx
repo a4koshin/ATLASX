@@ -47,7 +47,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-black/6 bg-[#F7FAFF] py-16 md:py-24">
+      <section className="border-t border-black/6 bg-white py-16 md:py-24">
         <div className="site-container">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#017BFF]">
@@ -111,7 +111,7 @@ export default function AboutPage() {
               return (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-black/6 bg-[#FAF8F5] p-5"
+                  className="rounded-xl border border-black/6 bg-white p-5"
                 >
                   <span className="flex size-9 items-center justify-center rounded-[6px] bg-white text-[#017BFF] shadow-[0_0_0_1px_rgba(0,0,0,0.04)]">
                     <Icon className="size-4" aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-black/6 bg-[#F7FAFF] py-16 md:py-24">
+      <section className="border-t border-black/6 bg-white py-16 md:py-24">
         <div className="site-container">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#017BFF]">
