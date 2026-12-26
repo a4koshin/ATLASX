@@ -32,7 +32,7 @@ export function Insights() {
             <li key={item.id}>
               <Link
                 href={item.href}
-                className="group flex h-full flex-col rounded-xl border border-black/6 bg-[#FAF8F5] p-5 transition-colors hover:border-[#017BFF]/25 hover:bg-white"
+                className="group flex h-full flex-col rounded-xl border border-black/6 bg-white p-5 transition-colors hover:border-[#017BFF]/25 hover:bg-white"
               >
                 <span className="text-sm font-medium text-[#017BFF]">{item.topic}</span>
                 <span className="mt-3 text-lg font-medium text-[#121715] group-hover:text-[#017BFF]">
