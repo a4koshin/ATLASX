@@ -42,7 +42,7 @@ export default function AboutTeamPage() {
               return (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-black/6 bg-[#FAF8F5] p-5"
+                  className="rounded-xl border border-black/6 bg-white p-5"
                 >
                   <span className="flex size-9 items-center justify-center rounded-[6px] bg-white text-[#017BFF] shadow-[0_0_0_1px_rgba(0,0,0,0.04)]">
                     <Icon className="size-4" aria-hidden="true" />
