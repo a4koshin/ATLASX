@@ -3,15 +3,16 @@ import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 
 import { heroBrand, heroContent } from "@/constant/hero";
+import { HeroLines, MobileHeroLines } from "@/components/hero-lines";
 import { Button } from "@/components/ui/button";
 
 function HeroPreview() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto w-full max-w-[38rem] animate-[hero-rise_0.9s_ease-out_0.2s_both] md:mx-0 lg:h-full lg:max-w-none"
+      className="relative z-10 mx-auto w-full max-w-[38rem] animate-[hero-rise_0.9s_ease-out_0.2s_both] md:mx-0 lg:h-full lg:max-w-none"
     >
-      <div className="h-full overflow-hidden rounded-[1.15rem] border border-[#C5D2E3] bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.85),0_22px_60px_rgba(15,23,42,0.12)] lg:rounded-none lg:rounded-tl-[1.15rem] lg:border-r-0 lg:border-b-0">
+      <div className="relative h-full overflow-hidden rounded-[1.15rem] border border-[#C5D2E3] bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.85),0_22px_60px_rgba(15,23,42,0.12)] lg:rounded-none lg:rounded-tl-[1.15rem] lg:border-r-0 lg:border-b-0 lg:[mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_100%)]">
         <div className="flex items-center justify-between border-b border-[#D7E1EC] px-4 py-3">
           <div className="flex items-center gap-2">
             <Image
@@ -89,6 +90,10 @@ function HeroPreview() {
             </div>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[42%] bg-[linear-gradient(to_bottom,transparent_0%,rgba(255,255,255,0.55)_42%,#ffffff_100%)] lg:block"
+        />
       </div>
     </div>
   );
@@ -96,7 +101,8 @@ function HeroPreview() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-transparent pb-16 pt-12 md:pb-20 md:pt-16 lg:mb-24 lg:min-h-[calc(100svh-4rem)] lg:pb-0 lg:pt-16">
+    <section className="relative overflow-hidden bg-transparent pb-16 pt-12 md:pb-20 md:pt-16 lg:min-h-[calc(100svh-4rem)] lg:pb-24 lg:pt-16">
+      <HeroLines />
       <div className="site-container relative z-20">
         <div className="max-w-xl animate-[hero-rise_0.8s_ease-out_both] lg:max-w-[34rem]">
           <Link
@@ -141,7 +147,8 @@ export function Hero() {
 
       </div>
 
-      <div className="site-container relative z-10 mt-12 lg:absolute lg:top-[16.5rem] lg:right-[-5rem] lg:bottom-[-6rem] lg:left-[62%] lg:mt-0 lg:w-auto lg:max-w-none lg:px-0 xl:left-[54%] 2xl:left-[54%]">
+      <div className="site-container relative z-10 mt-12 lg:absolute lg:top-[16.5rem] lg:right-[-5rem] lg:bottom-0 lg:left-[62%] lg:mt-0 lg:w-auto lg:max-w-none lg:px-0 xl:left-[54%] 2xl:left-[54%]">
+        <MobileHeroLines />
         <HeroPreview />
       </div>
     </section>
