@@ -24,7 +24,7 @@ export default function AboutMissionPage() {
 
       <section className="border-t border-black/6 bg-white py-16 md:py-24">
         <div className="site-container grid gap-3 md:grid-cols-2">
-          <article className="rounded-xl border border-black/6 bg-[#FAF8F5] p-6 md:p-8">
+          <article className="rounded-xl border border-black/6 bg-white p-6 md:p-8">
             <h2 className="text-sm font-medium text-[#017BFF]">
               {aboutMission.missionTitle}
             </h2>
@@ -32,7 +32,7 @@ export default function AboutMissionPage() {
               {aboutMission.mission}
             </p>
           </article>
-          <article className="rounded-xl border border-black/6 bg-[#F7FAFF] p-6 md:p-8">
+          <article className="rounded-xl border border-black/6 bg-white p-6 md:p-8">
             <h2 className="text-sm font-medium text-[#017BFF]">
               {aboutMission.visionTitle}
             </h2>
@@ -63,7 +63,7 @@ export default function AboutMissionPage() {
               return (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-black/6 bg-[#FAF8F5] p-5"
+                  className="rounded-xl border border-black/6 bg-white p-5"
                 >
                   <span className="flex size-9 items-center justify-center rounded-[6px] bg-white text-[#017BFF] shadow-[0_0_0_1px_rgba(0,0,0,0.04)]">
                     <Icon className="size-4" aria-hidden="true" />
