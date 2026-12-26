@@ -5,7 +5,7 @@ import { ctaContent } from "@/constant/cta";
 
 export function Cta() {
   return (
-    <section className="border-t border-black/6 bg-[#F7FAFF] py-16 md:py-24">
+    <section className="border-t border-black/6 bg-white py-16 md:py-24">
       <div className="site-container">
         <div className="rounded-2xl border border-black/6 bg-white px-6 py-10 md:px-10 md:py-12">
           <p className="text-sm font-medium text-[#017BFF]">{ctaContent.eyebrow}</p>
