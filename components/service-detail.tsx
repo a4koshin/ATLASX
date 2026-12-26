@@ -50,7 +50,7 @@ export async function ServiceDetail({
         </div>
       </section>
 
-      <section className="border-t border-black/6 bg-[#F7FAFF] py-16 md:py-24">
+      <section className="border-t border-black/6 bg-white py-16 md:py-24">
         <div className="site-container">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#017BFF]">What is included</p>
@@ -100,7 +100,7 @@ export async function ServiceDetail({
                 <li key={item.id}>
                   <Link
                     href={item.href}
-                    className="group flex h-full flex-col rounded-xl border border-black/6 bg-[#FAF8F5] p-5 transition-colors hover:border-[#017BFF]/25 hover:bg-white"
+                    className="group flex h-full flex-col rounded-xl border border-black/6 bg-white p-5 transition-colors hover:border-[#017BFF]/25 hover:bg-white"
                   >
                     <span className="flex size-9 items-center justify-center rounded-[6px] bg-white text-[#017BFF] shadow-[0_0_0_1px_rgba(0,0,0,0.04)]">
                       <RelatedIcon className="size-4" aria-hidden="true" />
@@ -149,8 +149,8 @@ export function ServiceDetailFallback() {
       </section>
       <section className="border-t border-black/6 bg-white py-16 md:py-24">
         <div className="site-container grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-          <div className="h-28 rounded-xl bg-[#F7FAFF]" />
-          <div className="h-28 rounded-xl bg-[#FAF8F5]" />
+          <div className="h-28 rounded-xl bg-black/[0.04]" />
+          <div className="h-28 rounded-xl bg-black/[0.04]" />
         </div>
       </section>
     </div>
